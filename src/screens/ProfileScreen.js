@@ -1,8 +1,16 @@
-import React, { useContext, useCallback } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, ActivityIndicator, RefreshControl } from 'react-native';
-import { useNavigation } from '@react-navigation/native';
-import { Ionicons } from '@expo/vector-icons';
-import { EventsContext } from '../context/EventsContext';
+import React, { useContext, useCallback } from "react";
+import {
+  View,
+  Text,
+  StyleSheet,
+  FlatList,
+  TouchableOpacity,
+  ActivityIndicator,
+  RefreshControl,
+} from "react-native";
+import { useNavigation } from "@react-navigation/native";
+import { Ionicons } from "@expo/vector-icons";
+import { EventsContext } from "../context/EventsContext";
 
 // Registered Event Item Component
 const RegisteredEventItem = ({ event, onPress }) => {
@@ -29,7 +37,8 @@ const RegisteredEventItem = ({ event, onPress }) => {
 // Main Profile Screen Component
 const ProfileScreen = () => {
   const navigation = useNavigation();
-  const { registeredEvents, loading, refreshEvents } = useContext(EventsContext);
+  const { registeredEvents, loading, refreshEvents } =
+    useContext(EventsContext);
 
   // Handle pull-to-refresh
   const onRefresh = useCallback(() => {
@@ -38,7 +47,7 @@ const ProfileScreen = () => {
 
   // Handle event press
   const handleEventPress = (event) => {
-    navigation.navigate('EventDetails', { event });
+    navigation.navigate("EventDetails", { event });
   };
 
   // Render loading state
@@ -56,17 +65,22 @@ const ProfileScreen = () => {
         <Text style={styles.headerTitle}>My Profile</Text>
         <Text style={styles.subtitle}>Your registered events</Text>
       </View>
-      
+
       <FlatList
         data={registeredEvents}
         keyExtractor={(item) => item.id}
         renderItem={({ item }) => (
-          <RegisteredEventItem 
-            event={item} 
+          <RegisteredEventItem
+            event={item}
             onPress={() => handleEventPress(item)}
           />
         )}
         contentContainerStyle={styles.listContent}
+        initialNumToRender={10}
+        windowSize={5}
+        removeClippedSubviews={true}
+        maxToRenderPerBatch={10}
+        updateCellsBatchingPeriod={50}
         ListEmptyComponent={
           <View style={styles.emptyState}>
             <Ionicons name="calendar" size={48} color="#ccc" />
@@ -80,7 +94,7 @@ const ProfileScreen = () => {
           <RefreshControl
             refreshing={loading && registeredEvents.length > 0}
             onRefresh={onRefresh}
-            colors={['#007AFF']}
+            colors={["#007AFF"]}
             tintColor="#007AFF"
           />
         }
@@ -93,22 +107,22 @@ const ProfileScreen = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#f5f5f5',
+    backgroundColor: "#f5f5f5",
   },
   header: {
     padding: 20,
-    backgroundColor: 'white',
+    backgroundColor: "white",
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: "#eee",
   },
   headerTitle: {
     fontSize: 24,
-    fontWeight: 'bold',
-    color: '#333',
+    fontWeight: "bold",
+    color: "#333",
   },
   subtitle: {
     fontSize: 14,
-    color: '#666',
+    color: "#666",
     marginTop: 4,
   },
   listContent: {
@@ -116,13 +130,13 @@ const styles = StyleSheet.create({
     flexGrow: 1,
   },
   eventItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'white',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "white",
     borderRadius: 10,
     padding: 16,
     marginBottom: 12,
-    shadowColor: '#000',
+    shadowColor: "#000",
     shadowOffset: { width: 0, height: 1 },
     shadowOpacity: 0.1,
     shadowRadius: 2,
@@ -133,45 +147,45 @@ const styles = StyleSheet.create({
   },
   eventTitle: {
     fontSize: 16,
-    fontWeight: '600',
+    fontWeight: "600",
     marginBottom: 8,
-    color: '#333',
+    color: "#333",
   },
   eventDetails: {
     gap: 8,
   },
   detailRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: 6,
   },
   detailText: {
     fontSize: 13,
-    color: '#666',
+    color: "#666",
   },
   centered: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
   },
   emptyState: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     padding: 40,
   },
   emptyStateText: {
     fontSize: 18,
-    fontWeight: '600',
-    color: '#666',
+    fontWeight: "600",
+    color: "#666",
     marginTop: 16,
-    textAlign: 'center',
+    textAlign: "center",
   },
   emptyStateSubtext: {
     fontSize: 14,
-    color: '#999',
+    color: "#999",
     marginTop: 8,
-    textAlign: 'center',
+    textAlign: "center",
     lineHeight: 20,
   },
 });
